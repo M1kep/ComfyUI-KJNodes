@@ -1620,14 +1620,22 @@ https://huggingface.co/roborovski/superprompt-v1
         device = model_management.get_torch_device()
         from transformers import T5Tokenizer, T5ForConditionalGeneration
 
+        from huggingface_hub import snapshot_download
+
         checkpoint_path = find_hf_model_dir("superprompt", "superprompt-v1")
         if not os.path.exists(checkpoint_path):
                 logging.info(f"Downloading model to: {checkpoint_path}")
-                from huggingface_hub import snapshot_download
                 snapshot_download(repo_id="roborovski/superprompt-v1",
                                   local_dir=checkpoint_path,
                                   local_dir_use_symlinks=False)
-        tokenizer = T5Tokenizer.from_pretrained(checkpoint_path, legacy=False)
+
+        tokenizer_path = find_hf_model_dir("superprompt", "flan-t5-small")
+        if not os.path.exists(tokenizer_path):
+                logging.info(f"Downloading tokenizer to: {tokenizer_path}")
+                snapshot_download(repo_id="google/flan-t5-small",
+                                  local_dir=tokenizer_path,
+                                  local_dir_use_symlinks=False)
+        tokenizer = T5Tokenizer.from_pretrained(tokenizer_path, legacy=False)
 
         model = T5ForConditionalGeneration.from_pretrained(checkpoint_path, device_map=device)
         model.to(device)
