@@ -19,6 +19,7 @@ from comfy_api.latest import io, ui
 import comfy.latent_formats
 import node_helpers
 from io import BytesIO
+from ..utility.utility import find_hf_model_dir
 
 script_directory = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 folder_paths.add_model_folder_path("kjnodes_fonts", os.path.join(script_directory, "fonts"))
@@ -1619,11 +1620,7 @@ https://huggingface.co/roborovski/superprompt-v1
         device = model_management.get_torch_device()
         from transformers import T5Tokenizer, T5ForConditionalGeneration
 
-        superprompt_paths = folder_paths.get_folder_paths("superprompt")
-        checkpoint_path = next(
-            (os.path.join(p, "superprompt-v1") for p in superprompt_paths if os.path.exists(os.path.join(p, "superprompt-v1"))),
-            os.path.join(superprompt_paths[0], "superprompt-v1")
-        )
+        checkpoint_path = find_hf_model_dir("superprompt", "superprompt-v1")
         if not os.path.exists(checkpoint_path):
                 logging.info(f"Downloading model to: {checkpoint_path}")
                 from huggingface_hub import snapshot_download

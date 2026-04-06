@@ -1,8 +1,21 @@
+import os
 import torch
 import numpy as np
 from PIL import Image, ImageColor
 from typing import Union, List
 import logging
+import folder_paths
+
+def find_hf_model_dir(folder_name: str, model_dir_name: str) -> str:
+    """Find an existing HuggingFace snapshot directory across all registered paths for
+    a folder type, falling back to the first (highest-priority) path as the download target."""
+    paths = folder_paths.get_folder_paths(folder_name)
+    return next(
+        (os.path.join(p, model_dir_name) for p in paths
+         if os.path.exists(os.path.join(p, model_dir_name))),
+        os.path.join(paths[0], model_dir_name)
+    )
+
 
 # Utility functions from mtb nodes: https://github.com/melMass/comfy_mtb
 def pil2tensor(image: Union[Image.Image, List[Image.Image]]) -> torch.Tensor:
