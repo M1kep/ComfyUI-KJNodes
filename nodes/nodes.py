@@ -22,6 +22,9 @@ from io import BytesIO
 
 script_directory = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 folder_paths.add_model_folder_path("kjnodes_fonts", os.path.join(script_directory, "fonts"))
+folder_paths.add_model_folder_path("superprompt", os.path.join(folder_paths.models_dir, "superprompt"))
+# Register old extension-local path as fallback for backward compatibility
+folder_paths.add_model_folder_path("superprompt", os.path.join(script_directory, "models"))
 
 class BOOLConstant:
     @classmethod
@@ -1616,7 +1619,7 @@ https://huggingface.co/roborovski/superprompt-v1
         device = model_management.get_torch_device()
         from transformers import T5Tokenizer, T5ForConditionalGeneration
 
-        checkpoint_path = os.path.join(script_directory, "models","superprompt-v1")
+        checkpoint_path = os.path.join(folder_paths.get_folder_paths("superprompt")[0], "superprompt-v1")
         if not os.path.exists(checkpoint_path):
                 logging.info(f"Downloading model to: {checkpoint_path}")
                 from huggingface_hub import snapshot_download

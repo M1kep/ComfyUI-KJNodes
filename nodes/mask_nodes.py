@@ -19,6 +19,7 @@ import folder_paths
 from ..utility.utility import tensor2pil, pil2tensor
 
 script_directory = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+folder_paths.add_model_folder_path("clip_seg", os.path.join(folder_paths.models_dir, "clip_seg"))
 main_device = model_management.get_torch_device()
 offload_device = model_management.unet_offload_device()
 
@@ -67,7 +68,7 @@ Segments an image or batch of images using CLIPSeg.
         dtype = model_management.unet_dtype()
 
         if opt_model is None:
-            checkpoint_path = os.path.join(folder_paths.models_dir,'clip_seg', 'clipseg-rd64-refined-fp16')
+            checkpoint_path = os.path.join(folder_paths.get_folder_paths("clip_seg")[0], 'clipseg-rd64-refined-fp16')
             if not hasattr(self, "model"):
                 try:
                     if not os.path.exists(checkpoint_path):
@@ -169,7 +170,7 @@ to ComfyUI/models/clip_seg
 
     def segment_image(self, model):
         from transformers import CLIPSegProcessor, CLIPSegForImageSegmentation
-        checkpoint_path = os.path.join(folder_paths.models_dir,'clip_seg', os.path.basename(model))
+        checkpoint_path = os.path.join(folder_paths.get_folder_paths("clip_seg")[0], os.path.basename(model))
         if not hasattr(self, "model"):
             if not os.path.exists(checkpoint_path):
                 from huggingface_hub import snapshot_download
