@@ -1627,7 +1627,7 @@ https://huggingface.co/roborovski/superprompt-v1
                 snapshot_download(repo_id="roborovski/superprompt-v1",
                                   local_dir=checkpoint_path,
                                   local_dir_use_symlinks=False)
-        tokenizer = T5Tokenizer.from_pretrained("google/flan-t5-small", legacy=False)
+        tokenizer = T5Tokenizer.from_pretrained(checkpoint_path, legacy=False)
 
         model = T5ForConditionalGeneration.from_pretrained(checkpoint_path, device_map=device)
         model.to(device)
